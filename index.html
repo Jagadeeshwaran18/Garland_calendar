@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Garland Calendar | Premium Date Picker</title>
+    <meta name="description" content="A premium, mobile-first calendar application for selecting and printing important dates. Built for speed and elegance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Garland</h1>
+            </div>
+            <p class="subtitle">Select your special moments</p>
+        </header>
+
+        <main>
+            <section class="calendar-card" id="calendarCard">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="btn-icon" aria-label="Previous Month">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <h2 id="currentMonth">Month Year</h2>
+                    <button id="nextMonth" class="btn-icon" aria-label="Next Month">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Dates will be injected here -->
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="selection-status">
+                    <span id="selectedCount">0</span> dates selected
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <button id="btnPrint" class="btn-primary" disabled>
+                <span class="btn-text">Print Selection</span>
+                <span class="btn-icon-right">🖨️</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summaryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Selection Summary</h2>
+                <button id="closeModal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body" id="summaryBody">
+                <!-- Selected dates will appear here -->
+            </div>
+            <div class="modal-footer">
+                <button id="confirmPrint" class="btn-confirm">Confirm & Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
